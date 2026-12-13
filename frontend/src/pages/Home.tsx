@@ -12,8 +12,11 @@ const heroImageBases = [
   "https://images.unsplash.com/photo-1760523374204-11d15f40c384?q=70&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   "https://images.unsplash.com/photo-1540277584993-3d4c0c3a51b7?q=70&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
 ];
-const heroWidths = [640, 828, 1080, 1600];
-const heroSrc = (base: string, w: number) => `${base}&w=${w}`;
+const heroWidths = [640, 750, 828, 1080, 1600];
+// The first photo is served through our own domain (/media/hero1/<width>, see vercel.json)
+// so phones don't need a separate connection to Unsplash before the main image loads.
+const heroSrc = (base: string, w: number) =>
+  base === heroImageBases[0] ? `/media/hero1/${w}` : `${base}&w=${w}`;
 const heroSrcSet = (base: string) => heroWidths.map((w) => `${heroSrc(base, w)} ${w}w`).join(", ");
 
 const panels = [
