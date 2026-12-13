@@ -7,10 +7,14 @@ import { motion } from "framer-motion";
 import ContentSection from "../components/about/Content";
 import HomeFAQ from "../components/HomeFAQ";
 
-const heroImages = [
-  "https://images.unsplash.com/photo-1760523374204-11d15f40c384?q=70&w=1076&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  "https://images.unsplash.com/photo-1540277584993-3d4c0c3a51b7?q=70&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+// Hero photos (Unsplash). Width is set per device so phones download a small file.
+const heroImageBases = [
+  "https://images.unsplash.com/photo-1760523374204-11d15f40c384?q=70&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  "https://images.unsplash.com/photo-1540277584993-3d4c0c3a51b7?q=70&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
 ];
+const heroWidths = [640, 828, 1080, 1600];
+const heroSrc = (base: string, w: number) => `${base}&w=${w}`;
+const heroSrcSet = (base: string) => heroWidths.map((w) => `${heroSrc(base, w)} ${w}w`).join(", ");
 
 const panels = [
   {
@@ -255,11 +259,17 @@ const Pillars = () => {
 
 const Home = ({isProgrammesHover,setIsProgrammesHover}) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  // Load the second hero photo only after the page is up, so it doesn't slow the first view
+  const [showSecondHero, setShowSecondHero] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setShowSecondHero(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   // Auto-rotate every 6 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+      setCurrentImageIndex((prev) => (prev + 1) % heroImageBases.length);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
@@ -270,15 +280,24 @@ const Home = ({isProgrammesHover,setIsProgrammesHover}) => {
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         {/* === Sliding Background Images with Fade === */}
         <div className="absolute inset-0">
-          {heroImages.map((image, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out ${
-                index === currentImageIndex ? "opacity-100" : "opacity-0"
-              }`}
-              style={{ backgroundImage: `url(${image})` }}
-            />
-          ))}
+          {heroImageBases.map((base, index) =>
+            index === 0 || showSecondHero ? (
+              <img
+                key={index}
+                src={heroSrc(base, 1080)}
+                srcSet={heroSrcSet(base)}
+                sizes="100vw"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                loading={index === 0 ? "eager" : "lazy"}
+                {...(index === 0 ? { fetchpriority: "high" } : {})}
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+                  index === currentImageIndex ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ) : null,
+          )}
         </div>
 
         {/* === Persistent Teal Overlay (on top of all images) === */}
@@ -298,15 +317,29 @@ const Home = ({isProgrammesHover,setIsProgrammesHover}) => {
           <p className="text-lg md:text-xl lg:text-2xl italic text-[#27b7d1] mb-6 md:mb-8 max-w-2xl mx-auto">
             The Art of Wellbeing
           </p>
-          <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center">
+          <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center items-center">
+            <Button
+              asChild
+              size="lg"
+              className="text-base md:text-lg px-6 md:px-8 py-2 md:py-3 bg-[#053d57] hover:bg-[#053d57]/90"
+            >
+              <Link to="/contact">Book a Private Consultation</Link>
+            </Button>
             <Button
               size="lg"
-              className="text-base md:text-lg px-6 md:px-8 py-2 md:py-3 bg-[#053d57]/70 hover:bg-[#053d57]"
+              variant="outline"
+              className="text-base md:text-lg px-6 md:px-8 py-2 md:py-3 bg-white/80 hover:bg-white text-[#053d57]"
               onClick={() => (setIsProgrammesHover(!isProgrammesHover))}
             >
               Explore Programmes
             </Button>
           </div>
+          <p className="mt-4 text-sm md:text-base text-[#053d57]">
+            Confidential enquiries:{" "}
+            <a href="tel:+447770778104" className="underline underline-offset-2 hover:text-[#27b7d1]">
+              +44 7770 778104
+            </a>
+          </p>
         </div>
       </section>
 
