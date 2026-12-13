@@ -334,7 +334,7 @@ const Home = ({isProgrammesHover,setIsProgrammesHover}) => {
               Explore Programmes
             </Button>
           </div>
-          <p className="mt-4 text-sm md:text-base text-[#053d57]">
+          <p className="mt-4 inline-block rounded px-3 py-1 bg-white/80 text-sm md:text-base text-[#053d57]">
             Confidential enquiries:{" "}
             <a href="tel:+447770778104" className="underline underline-offset-2 hover:text-[#27b7d1]">
               +44 7770 778104
