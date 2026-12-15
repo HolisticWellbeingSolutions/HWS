@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Facebook } from "lucide-react";
 import logo2 from "../../assets/logo.png";
 import whatsapp from "../../assets/whatsapp.svg";
@@ -72,17 +72,29 @@ const Footer = () => {
                 text-xs md:text-sm
               "
             >
-              {group.map(({ text, link,onclick }, i) => (
-                <p
-                  key={i}
-                  onClick={() => {
-                    if (onclick) {
-                      onclick();
-                    } else {
-                      navigate(link);
-                    }
-                  }}
-                  className="
+              {group.map(({ text, link, onclick }, i) =>
+                onclick ? (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={onclick}
+                    className="
+                    relative cursor-pointer
+                    after:absolute after:left-0 after:bottom-0
+                    after:h-[2px] after:w-full after:bg-[#ebf0f2]
+                    after:origin-left after:scale-x-0
+                    after:transition-transform after:duration-300
+                    hover:after:scale-x-100
+                    hover:text-[#ebf0f2]/50
+                   text-left"
+                  >
+                    {text}
+                  </button>
+                ) : (
+                  <Link
+                    key={i}
+                    to={link}
+                    className="
                     relative cursor-pointer
                     after:absolute after:left-0 after:bottom-0
                     after:h-[2px] after:w-full after:bg-[#ebf0f2]
@@ -91,10 +103,11 @@ const Footer = () => {
                     hover:after:scale-x-100
                     hover:text-[#ebf0f2]/50
                   "
-                >
-                  {text}
-                </p>
-              ))}
+                  >
+                    {text}
+                  </Link>
+                ),
+              )}
             </div>
           ))}
 

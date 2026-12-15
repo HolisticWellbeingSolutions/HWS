@@ -24,9 +24,28 @@ const MAPS = "https://www.google.com/maps/search/?api=1&query=12-18+Theobalds+Ro
 const glance = [
   ["Our practice", `${ADDRESS}, in Holborn on the edge of Bloomsbury`],
   ["Nearest stations", "Holborn, Chancery Lane and Russell Square, all within walking distance"],
-  ["Clients from", "Holborn, Bloomsbury, the City, Mayfair, Belgravia, Knightsbridge, Chelsea and across London"],
+  ["Clients from", "Holborn, Bloomsbury, Covent Garden, Soho, the City, Mayfair, Belgravia, Knightsbridge, Chelsea and across London"],
+  ["Opening hours", "Monday to Friday 8:00am to 8:00pm, Saturday 10:00am to 5:00pm, by appointment"],
   ["Ways to meet", "In person at our practice, remotely, or through our Concierge Wellbeing Service by arrangement"],
   ["Services", "Psychotherapy and counselling, wellness and longevity, and holistic wellbeing programmes"],
+];
+
+const nearby = [
+  {
+    name: "Holborn",
+    heading: "Therapist in Holborn",
+    text: "Our practice is on Theobalds Road in Holborn, about a 5 to 7 minute walk from Holborn station on the Central and Piccadilly lines. Chancery Lane and Russell Square stations are each about 10 minutes away on foot, so sessions fit easily around a working day in Holborn, Midtown or the City.",
+  },
+  {
+    name: "Covent Garden",
+    heading: "Therapy near Covent Garden",
+    text: "From Covent Garden, Holborn is one stop on the Piccadilly line, or about 15 to 20 minutes on foot through Drury Lane or Kingsway. Clients who live or work in Covent Garden see us for psychotherapy, counselling and wellbeing programmes, in person or remotely.",
+  },
+  {
+    name: "Soho",
+    heading: "Therapy near Soho",
+    text: "From Soho, Tottenham Court Road station is one stop from Holborn on the Central line, or the walk takes about 20 minutes via New Oxford Street and High Holborn. Our Holborn practice offers a quiet, discreet setting close to the West End, with remote sessions when travelling in is not practical.",
+  },
 ];
 
 const areas = [
@@ -60,6 +79,10 @@ const faqs = [
   {
     q: "Are you a private therapist in Central London?",
     a: "Yes. HWS offers private psychotherapy and counselling at our practice in Holborn, Central London, as well as remote sessions. Our evidence-based therapies include CBT, ACT, EMDR, Compassion Focused Therapy, psychodynamic therapy, integrative counselling and hypnotherapy.",
+  },
+  {
+    q: "Is your practice near Covent Garden and Soho?",
+    a: "Yes. Our Holborn practice is one stop from Covent Garden on the Piccadilly line and one stop from Tottenham Court Road, on the edge of Soho, on the Central line. On foot it is about 15 to 20 minutes from Covent Garden and about 20 minutes from Soho. We have one practice, in Holborn (WC1).",
   },
   {
     q: "Do you have practices in Mayfair, Belgravia, Knightsbridge or Chelsea?",
@@ -96,9 +119,9 @@ const schema = {
       name: "Private therapy and wellbeing in Central London",
       serviceType: "Psychotherapy, counselling and private wellbeing programmes",
       description:
-        "Private psychotherapy, counselling and wellbeing programmes at our practice in Holborn, WC1, for clients across Central London, including Bloomsbury, Mayfair, Belgravia, Knightsbridge and Chelsea.",
+        "Private psychotherapy, counselling and wellbeing programmes at our practice in Holborn, WC1, for clients across Central London, including Bloomsbury, Covent Garden, Soho, Mayfair, Belgravia, Knightsbridge and Chelsea.",
       provider: { "@id": `${SITE}/#business` },
-      areaServed: ["Holborn", "Bloomsbury", "Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Central London"].map(
+      areaServed: ["Holborn", "Bloomsbury", "Covent Garden", "Soho", "Mayfair", "Belgravia", "Knightsbridge", "Chelsea", "Central London"].map(
         (name) => ({ "@type": "Place", name: `${name}, London` }),
       ),
       url: PAGE,
@@ -170,8 +193,8 @@ const CentralLondon = () => (
         <p className="text-lg md:text-xl">
           Holistic Wellbeing Solutions (HWS) is a private therapy and wellbeing practice at {ADDRESS}, in Holborn,
           Central London. We offer psychotherapy, counselling and personalised wellbeing programmes in person and
-          remotely, for clients from Holborn and Bloomsbury and from across Central London, including Mayfair,
-          Belgravia, Knightsbridge and Chelsea.
+          remotely, for clients from Holborn, Bloomsbury, Covent Garden and Soho, and from across Central London,
+          including Mayfair, Belgravia, Knightsbridge and Chelsea.
         </p>
         <p>
           Our practice offers a discreet, calm setting a short walk from Holborn, Chancery Lane and Russell Square
@@ -226,8 +249,33 @@ const CentralLondon = () => (
       </div>
     </section>
 
-    {/* Neighbourhoods */}
+    {/* Holborn, Covent Garden, Soho */}
     <section className={`${tint} ${pad}`}>
+      <div className="max-w-5xl w-full space-y-6">
+        <div className={`${body} mx-auto`}>
+          <SectionHead
+            title="Near Holborn, Covent Garden and Soho"
+            sub="A short walk or one Underground stop from the West End"
+          />
+          <p>
+            Our one practice is in Holborn. It is close to Covent Garden and Soho, so clients who live or work in
+            these neighbourhoods can reach us quickly on foot or by Underground.
+          </p>
+        </div>
+        <div className="grid gap-4 md:gap-5 md:grid-cols-3">
+          {nearby.map((a) => (
+            <article key={a.name} className="bg-white p-6 shadow-sm">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#176a79] mb-1">{a.name}</p>
+              <h3 className="text-lg md:text-xl mb-3">{a.heading}</h3>
+              <p className="text-sm leading-relaxed">{a.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Neighbourhoods */}
+    <section className={pad}>
       <div className="max-w-5xl w-full space-y-6">
         <div className={`${body} mx-auto`}>
           <SectionHead

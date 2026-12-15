@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useToast } from "../components/ui/use-toast";
 import headquarters from "../assets/headquarters.jpg";
 import LandingComponent from "@/components/landingComponent";
@@ -520,7 +521,7 @@ const Contact = () => {
               variants={fadeUpVariant}
               className="text-4xl  text-[#3F2A1D] text-center mb-16"
             >
-              OUR LOCATIONS
+              OUR PRACTICE
             </motion.h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
@@ -563,18 +564,74 @@ const Contact = () => {
                       </span>
                     </p>
                   </div>
+                  <div className="pt-4 border-t border-[#053d57]">
+                    <p className="font-semibold mb-2">Opening hours</p>
+                    <ul className="space-y-1 text-sm">
+                      <li>Monday to Friday: 8:00am to 8:00pm</li>
+                      <li>Saturday: 10:00am to 5:00pm</li>
+                      <li>Sunday: closed</li>
+                    </ul>
+                    <p className="text-sm mt-2">Appointments are by arrangement.</p>
+                  </div>
                 </div>
               </motion.div>
 
               <motion.div variants={fadeUpVariant} className="h-full">
                 <img
                   src={headquarters}
-                  alt="Headquarters"
+                  alt="Holistic Wellbeing Solutions practice building on Theobalds Road, Holborn"
                   className="h-full w-full object-cover"
                 />
               </motion.div>
             </div>
           </motion.div>
+
+          {/* Getting here + map */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch mt-12">
+            <div className="bg-white p-8 shadow-lg text-[#053D57] space-y-4">
+              <h3 className="text-2xl">Getting here</h3>
+              <ul className="space-y-3 text-sm md:text-base leading-relaxed">
+                <li>
+                  <strong>Holborn</strong> (Central and Piccadilly lines): about a 5 to 7 minute walk.
+                </li>
+                <li>
+                  <strong>Chancery Lane</strong> (Central line) and <strong>Russell Square</strong> (Piccadilly
+                  line): each about a 10 minute walk.
+                </li>
+                <li>
+                  <strong>From Covent Garden:</strong> one stop to Holborn on the Piccadilly line, or about 15 to 20
+                  minutes on foot.
+                </li>
+                <li>
+                  <strong>From Soho:</strong> one stop from Tottenham Court Road to Holborn on the Central line, or
+                  about 20 minutes on foot.
+                </li>
+              </ul>
+              <p className="text-sm">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=12-18+Theobalds+Road+London+WC1X+8SL"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Get directions on Google Maps
+                </a>
+                {" · "}
+                <Link to="/central-london" className="underline underline-offset-4">
+                  Therapy in Central London
+                </Link>
+              </p>
+            </div>
+            <div className="min-h-[320px] shadow-lg bg-white">
+              <iframe
+                title="Map showing Holistic Wellbeing Solutions at 12-18 Theobalds Road, Holborn, London WC1X 8SL"
+                src="https://www.google.com/maps?q=12-18+Theobalds+Road,+London+WC1X+8SL&output=embed"
+                className="w-full h-full min-h-[320px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
         </div>
       </section>
     </div>
